@@ -31,4 +31,30 @@ Copy-Item .env.example .env
 .venv\Scripts\python -m pytest -q
 ```
 
-(Run, batch and demo steps are added as the phases land.)
+## Data, batch, evaluation
+
+```powershell
+.venv\Scripts\python scripts\generate_complaints.py
+.venv\Scripts\python scripts\reset_db.py
+```
+
+## Run the app
+
+```powershell
+.venv\Scripts\streamlit run app\main.py
+```
+
+Works with LM Studio off: classification falls back to deterministic keyword rules. Amounts and articles never come from the LLM.
+
+## Demo (5 minutes)
+1. Problem: thousands of complaints a month, and a monthly index built by hand.
+2. Tab "شكوى جديدة": the dialect complaint is prefilled. Press "تحليل الشكوى", then walk through masking, extraction, category, the quoted Article 10/17, entitlement 150 SDR ≈ 765 SAR with rule id, and the draft reply. Press "اعتماد" (approve).
+3. Tab "المؤشر الشهري": November index, per 100k passengers, change vs October, DOCX export.
+4. Tab "التنبيهات": Oasis Air baggage +260% in the last 14 days.
+5. Tab "التقييم": gold-set numbers, and what it gets wrong (one MSA denied-boarding complaint misclassified). Synthetic, template data means the numbers are optimistic.
+6. Close: fully local, a human approves everything, every step is in "السجل", next step is a pilot on real anonymized complaints.
+
+## Known limits (prototype)
+- Article quotes are from the official English text. The Arabic PDF (the governing text) was not downloadable from the given link; drop it into `data/regulations/prpr_ar.pdf` and rerun `scripts/ingest_regulations.py`.
+- All entitlement rules are `verified_by_human: false` until checked against the Arabic PDF.
+- Retrieval is BM25 only. The embedding index (`app/retrieval/index.py`) is written but not built.

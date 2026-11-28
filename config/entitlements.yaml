@@ -1,0 +1,191 @@
+# Extracted from the official English text of the Passenger Rights Protection Regulations.
+# Every rule starts verified_by_human: false. The Arabic text governs; verify against it.
+# condition: "<field> <op> <number|true|false>" joined by " and ". Evaluated by app/rules/condition.py (no eval).
+rules:
+  - id: delay_3_to_6h_compensation
+    category: flight
+    subcategory: delay
+    condition: "delay_hours >= 3 and delay_hours <= 6"
+    entitlement_ar: "تعويض يعادل 50 وحدة من وحدات حقوق السحب الخاصة لتأخر الرحلة من ثلاث إلى ست ساعات."
+    entitlement_en: "Compensation of 50 SDR for a total delay of three to six hours."
+    amount_sdr: 50
+    article: "Article 10"
+    paragraph: "6-a"
+    source_page: 14
+    verified_by_human: false
+  - id: delay_over_6h_compensation
+    category: flight
+    subcategory: delay
+    condition: "delay_hours > 6"
+    entitlement_ar: "تعويض يعادل 150 وحدة من وحدات حقوق السحب الخاصة لتأخر الرحلة أكثر من ست ساعات."
+    entitlement_en: "Compensation of 150 SDR for a total delay of more than six hours."
+    amount_sdr: 150
+    article: "Article 10"
+    paragraph: "6-b"
+    source_page: 14
+    verified_by_human: false
+  - id: delay_over_2h_refund_option
+    category: flight
+    subcategory: delay
+    condition: "delay_hours > 2"
+    entitlement_ar: "يحق للمسافر طلب إنهاء العقد واسترداد كامل قيمة التذكرة دون خصم أي رسوم إذا تجاوز التأخير ساعتين."
+    entitlement_en: "Right to terminate the contract and receive a full ticket refund without fees if the delay exceeds 2 hours."
+    amount_sdr: null
+    article: "Article 10"
+    paragraph: "7"
+    source_page: 14
+    verified_by_human: false
+  - id: delay_care_meal_not_provided
+    category: flight
+    subcategory: delay
+    condition: "delay_hours > 3 and care_not_provided == true"
+    entitlement_ar: "تعويض 30 وحدة حقوق سحب خاصة عن عدم تقديم وجبة مناسبة عند تجاوز التأخير ثلاث ساعات."
+    entitlement_en: "30 SDR when an appropriate meal is not provided for a delay over 3 hours."
+    amount_sdr: 30
+    article: "Article 17"
+    paragraph: "3-b"
+    source_page: 19
+    verified_by_human: false
+  - id: delay_care_refreshments_not_provided
+    category: flight
+    subcategory: delay
+    condition: "delay_hours >= 1 and care_not_provided == true"
+    entitlement_ar: "تعويض 10 وحدات حقوق سحب خاصة عن عدم تقديم المرطبات والمشروبات بدءاً من الساعة الأولى."
+    entitlement_en: "10 SDR when refreshments and beverages are not provided from the first hour."
+    amount_sdr: 10
+    article: "Article 17"
+    paragraph: "3-a"
+    source_page: 19
+    verified_by_human: false
+  - id: delay_care_hotel_not_provided
+    category: flight
+    subcategory: delay
+    condition: "delay_hours > 6 and hotel_not_provided == true"
+    entitlement_ar: "تعويض 100 وحدة حقوق سحب خاصة عن عدم توفير الفندق والنقل عند تجاوز التأخير ست ساعات."
+    entitlement_en: "100 SDR when hotel accommodation and transport are not provided for a delay over 6 hours."
+    amount_sdr: 100
+    article: "Article 17"
+    paragraph: "3-c"
+    source_page: 19
+    verified_by_human: false
+  - id: cancellation_refund_and_compensation
+    category: flight
+    subcategory: cancellation
+    condition: ""
+    entitlement_ar: "استرداد قيمة التذكرة وتعويض بنسبة 50% أو 75% أو 150% من قيمة الجزء المتبقي بحسب توقيت إبلاغ المسافر بالإلغاء (60–14 يوماً، 14 يوماً–24 ساعة، أقل من 24 ساعة)."
+    entitlement_en: "Ticket refund plus 50% / 75% / 150% of the remaining segment value depending on notice (60–14 days, 14 days–24h, under 24h)."
+    amount_sdr: null
+    article: "Article 12"
+    paragraph: "6"
+    source_page: 16
+    verified_by_human: false
+  - id: denied_boarding_terminate_200pct
+    category: flight
+    subcategory: denied_boarding
+    condition: ""
+    entitlement_ar: "إذا رفض المسافر منعه من الصعود وأنهى العقد: استرداد قيمة الجزء غير المستخدم وتعويض يعادل 200% من تلك القيمة، ما لم تُوفَّر رحلة بديلة خلال ساعتين."
+    entitlement_en: "If the passenger rejects the denial and terminates: refund of the unused part plus 200% of that value, unless an alternative flight within 2 hours is provided."
+    amount_sdr: null
+    article: "Article 13"
+    paragraph: "7-8"
+    source_page: 17
+    verified_by_human: false
+  - id: downgrade_difference_plus_50pct
+    category: flight
+    subcategory: downgrade
+    condition: ""
+    entitlement_ar: "استرداد فرق السعر بين الدرجتين مع تعويض يعادل 50% من هذا الفرق إذا وافق المسافر على التخفيض."
+    entitlement_en: "Refund of the fare difference plus 50% of that amount when the passenger accepts the downgrade."
+    amount_sdr: null
+    article: "Article 14"
+    paragraph: "2"
+    source_page: 17
+    verified_by_human: false
+  - id: schedule_change_preponing
+    category: flight
+    subcategory: schedule_change
+    condition: ""
+    entitlement_ar: "يحق للمسافر الاختيار بين قبول الرحلة المقدَّمة أو رحلة بديلة مناسبة، أو إنهاء العقد وتُعامل الرحلة كرحلة ملغاة."
+    entitlement_en: "Choice between the earlier flight or a suitable alternative, or terminate and treat the flight as cancelled."
+    amount_sdr: null
+    article: "Article 9"
+    paragraph: "2-4"
+    source_page: 14
+    verified_by_human: false
+  - id: baggage_delayed_first_day
+    category: baggage
+    subcategory: delayed
+    condition: ""
+    entitlement_ar: "تعويض 148 وحدة حقوق سحب خاصة عن اليوم الأول لتأخر الأمتعة، و60 وحدة عن كل يوم إضافي بحد أقصى 1288 وحدة."
+    entitlement_en: "148 SDR for the first day of delay, plus 60 SDR per additional day, capped at 1288 SDR."
+    amount_sdr: 148
+    article: "Article 15"
+    paragraph: "4"
+    source_page: 18
+    verified_by_human: false
+  - id: baggage_lost
+    category: baggage
+    subcategory: lost
+    condition: ""
+    entitlement_ar: "تعويض 1288 وحدة حقوق سحب خاصة عن فقدان الأمتعة (وتُعد مفقودة إذا لم تصل خلال 21 يوماً)."
+    entitlement_en: "1288 SDR for lost baggage (treated as lost if not delivered within 21 days)."
+    amount_sdr: 1288
+    article: "Article 15"
+    paragraph: "5-a, 5-d"
+    source_page: 18
+    verified_by_human: false
+  - id: baggage_damaged
+    category: baggage
+    subcategory: damaged
+    condition: ""
+    entitlement_ar: "تعويض عن تلف الأمتعة بما لا يتجاوز 1288 وحدة حقوق سحب خاصة، ما لم يكن التلف ناتجاً عن عيب كامن في الأمتعة."
+    entitlement_en: "Up to 1288 SDR for damaged baggage, unless caused by an inherent defect."
+    amount_sdr: 1288
+    article: "Article 15"
+    paragraph: "5-b, 5-c"
+    source_page: 18
+    verified_by_human: false
+  - id: wheelchair_not_provided
+    category: accessibility
+    subcategory: reduced_mobility_assistance
+    condition: ""
+    entitlement_ar: "إذا لم يصل الكرسي المتحرك مع المسافر يلتزم الناقل بتوفير بديل فوراً، وإلا يستحق المسافر 100 وحدة حقوق سحب خاصة."
+    entitlement_en: "Carrier must provide an alternative wheelchair immediately; otherwise 100 SDR."
+    amount_sdr: 100
+    article: "Article 18"
+    paragraph: "7"
+    source_page: 20
+    verified_by_human: false
+  - id: ticket_fees_disclosure
+    category: ticket
+    subcategory: change_fee
+    condition: ""
+    entitlement_ar: "يلتزم الناقل بتوضيح جميع رسوم التغيير والتعديل عند الحجز أو تعديله. لا يوجد تعويض مالي محدد؛ يُتحقق من الإفصاح المسبق."
+    entitlement_en: "Carrier must disclose all change fees at booking. No fixed compensation; check prior disclosure."
+    amount_sdr: null
+    article: "Article 8"
+    paragraph: "2"
+    source_page: 14
+    verified_by_human: false
+  - id: ticket_price_disclosure
+    category: ticket
+    subcategory: price_dispute
+    condition: ""
+    entitlement_ar: "يلتزم الناقل بالإعلان عن أي رسوم إضافية على السعر المعلن في نفس المادة الإعلانية، ويُمنع تقديم معلومات مضللة عن الأسعار."
+    entitlement_en: "Additional fees must be announced with the published price; misleading price information is prohibited."
+    amount_sdr: null
+    article: "Article 8"
+    paragraph: "1, 3"
+    source_page: 14
+    verified_by_human: false
+  - id: refund_within_15_days
+    category: ticket
+    subcategory: refund
+    condition: ""
+    entitlement_ar: "يلتزم الناقل بإتمام الاسترداد أو التعويض خلال مدة لا تتجاوز 15 يوماً من تاريخ الواقعة، وبنفس وسيلة الدفع."
+    entitlement_en: "Refund/compensation must be completed within 15 days of the incident, using the original payment method."
+    amount_sdr: null
+    article: "Article 21"
+    paragraph: "1-2"
+    source_page: 21
+    verified_by_human: false
