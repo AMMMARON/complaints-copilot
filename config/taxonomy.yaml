@@ -1,0 +1,45 @@
+# Category -> sub-category taxonomy.
+# `articles` is filled in Phase 2 after the regulation is parsed, and reviewed by a human.
+categories:
+  flight:
+    label_ar: "الرحلة"
+    label_en: "Flight"
+    subcategories:
+      delay:            {label_ar: "تأخير",               label_en: "Delay",            articles: []}
+      cancellation:     {label_ar: "إلغاء",               label_en: "Cancellation",     articles: []}
+      denied_boarding:  {label_ar: "رفض الصعود",          label_en: "Denied boarding",  articles: []}
+      downgrade:        {label_ar: "تخفيض الدرجة",        label_en: "Downgrade",        articles: []}
+      schedule_change:  {label_ar: "تغيير الجدول",        label_en: "Schedule change",  articles: []}
+  baggage:
+    label_ar: "الأمتعة"
+    label_en: "Baggage"
+    subcategories:
+      lost:     {label_ar: "فقدان",  label_en: "Lost",    articles: []}
+      delayed:  {label_ar: "تأخر",   label_en: "Delayed", articles: []}
+      damaged:  {label_ar: "تلف",    label_en: "Damaged", articles: []}
+  ticket:
+    label_ar: "التذاكر"
+    label_en: "Ticket"
+    subcategories:
+      refund:                      {label_ar: "استرداد",                 label_en: "Refund",                      articles: []}
+      change_fee:                  {label_ar: "رسوم التغيير",            label_en: "Change fee",                  articles: []}
+      overbooking_or_booking_error: {label_ar: "زيادة الحجز أو خطأ الحجز", label_en: "Overbooking / booking error", articles: []}
+      price_dispute:               {label_ar: "خلاف على السعر",          label_en: "Price dispute",               articles: []}
+  passenger_service:
+    label_ar: "خدمة المسافرين"
+    label_en: "Passenger service"
+    subcategories:
+      staff_conduct:          {label_ar: "سلوك الموظفين",   label_en: "Staff conduct",          articles: []}
+      catering:               {label_ar: "الضيافة",         label_en: "Catering",               articles: []}
+      seating:                {label_ar: "المقاعد",         label_en: "Seating",                articles: []}
+      information_provision:  {label_ar: "تقديم المعلومات", label_en: "Information provision",  articles: []}
+  accessibility:
+    label_ar: "ذوو الإعاقة وكبار السن"
+    label_en: "Accessibility"
+    subcategories:
+      reduced_mobility_assistance: {label_ar: "مساعدة محدودي الحركة", label_en: "Reduced mobility assistance", articles: []}
+  out_of_scope:
+    label_ar: "خارج النطاق"
+    label_en: "Out of scope"
+    subcategories:
+      out_of_scope: {label_ar: "غير مشمول باللائحة (يُحال لجهة أخرى)", label_en: "Not covered (route to other channel)", articles: []}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+models/
+data/copilot.db
+data/copilot.db-*
+data/index/
+reports/*.docx

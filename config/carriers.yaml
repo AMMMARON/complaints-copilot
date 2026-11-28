@@ -1,0 +1,39 @@
+# FICTIONAL carriers only. Codes are made up for this prototype.
+carriers:
+  - id: oasis
+    code: WQ
+    name_ar: "طيران الواحة"
+    name_en: "Oasis Air"
+    variants: ["طيران الواحه", "الواحة", "الواحه", "واحة", "oasis", "oasis air", "oasisair"]
+  - id: desert
+    code: NQ
+    name_ar: "ناقل الصحراء"
+    name_en: "Desert Carrier"
+    variants: ["ناقل الصحرا", "الصحراء", "الصحرا", "desert carrier", "desert air"]
+  - id: skyfalcon
+    code: SF
+    name_ar: "سكاي فالكون"
+    name_en: "Sky Falcon Air"
+    variants: ["سكاي فالكن", "الصقر", "طيران الصقر", "sky falcon", "skyfalcon", "sky-falcon"]
+  - id: najm
+    code: NJ
+    name_ar: "طيران النجم"
+    name_en: "Najm Airways"
+    variants: ["النجم", "طيران النجمة", "najm", "najm airways", "najm air"]
+  - id: coastal
+    code: CW
+    name_ar: "الأجنحة الساحلية"
+    name_en: "Coastal Wings"
+    variants: ["الاجنحة الساحلية", "الساحلية", "الاجنحه الساحليه", "coastal wings", "coastal"]
+
+airports:
+  JED: {ar: "جدة", variants: ["جده", "jeddah", "jed", "مطار الملك عبدالعزيز"]}
+  RUH: {ar: "الرياض", variants: ["رياض", "riyadh", "ruh", "مطار الملك خالد"]}
+  DMM: {ar: "الدمام", variants: ["دمام", "dammam", "dmm"]}
+  MED: {ar: "المدينة المنورة", variants: ["المدينة", "المدينه", "medina", "madinah", "med"]}
+  AHB: {ar: "أبها", variants: ["ابها", "abha", "ahb"]}
+  TIF: {ar: "الطائف", variants: ["الطايف", "طائف", "taif", "tif"]}
+  TUU: {ar: "تبوك", variants: ["tabuk", "tuu"]}
+  GIZ: {ar: "جازان", variants: ["جيزان", "jazan", "jizan", "giz"]}
+  ELQ: {ar: "القصيم", variants: ["بريدة", "qassim", "elq"]}
+  HAS: {ar: "حائل", variants: ["حايل", "hail", "has"]}

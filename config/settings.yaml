@@ -1,0 +1,53 @@
+# Central settings. Values in .env override the llm block (LLM_BASE_URL, LLM_MODEL).
+app:
+  title_ar: "مساعد معالجة شكاوى المسافرين"
+  title_en: "Passenger Complaints Copilot"
+  footer_ar: "نموذج أولي مستقل. غير تابع للهيئة العامة للطيران المدني. بيانات صناعية."
+  footer_en: "Independent prototype. Not affiliated with GACA. Synthetic data."
+  default_lang: ar
+
+llm:
+  base_url: "http://localhost:1234/v1"
+  model: ""                 # empty = use whichever model LM Studio has loaded
+  temperature: 0
+  timeout_s: 60
+  max_retries_invalid_json: 1
+  max_tokens:
+    classify: 350
+    select_article: 200
+    draft_reply: 450
+
+retrieval:
+  embedding_model: "intfloat/multilingual-e5-base"
+  top_k: 5
+  rrf_k: 60
+
+confidence:
+  threshold: 0.6            # below this -> needs_review
+  weights:
+    model_self_reported: 0.5
+    required_fields_present: 0.25
+    citation_valid: 0.25
+
+currency:
+  sdr_to_sar: 5.1
+  sdr_to_sar_note_ar: "سعر تقريبي (مصدره نشرة «اعرف حقوقك»). ليس سعر صرف رسمياً."
+  sdr_to_sar_note_en: "Approximate rate (from GACA 'Know your rights' leaflet). Not an official exchange rate."
+
+resolution:
+  on_time_days: 15          # synthetic SLA used for the on-time resolution rate
+
+alerts:
+  window_days: 7
+  min_count_current: 8      # do not alert on tiny numbers
+  min_increase_pct: 40
+
+paths:
+  db: "data/copilot.db"
+  regulations_dir: "data/regulations"
+  articles_json: "data/regulations/articles.json"
+  index_dir: "data/index"
+  complaints: "data/complaints.jsonl"
+  gold: "data/gold.jsonl"
+  volumes: "data/passenger_volumes.csv"
+  eval_report: "reports/eval_latest.json"
