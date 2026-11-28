@@ -26,8 +26,10 @@ def frame() -> pd.DataFrame:
     df["on_time"] = (df["resolved_at"] - df["received_at"]).dt.days <= sla
     df.loc[df["resolved_at"].isna(), "on_time"] = False
     df["carrier_ar"] = df["carrier"].map(lambda c: (carrier_by_id(c) or {}).get("name_ar", "غير محدد"))
+    df["carrier_en"] = df["carrier"].map(lambda c: (carrier_by_id(c) or {}).get("name_en", "Unknown"))
     tx = taxonomy()
     df["category_ar"] = df["category"].map(lambda c: tx[c]["label_ar"])
+    df["category_en"] = df["category"].map(lambda c: tx[c]["label_en"])
     return df
 
 
@@ -54,9 +56,10 @@ def monthly_index(df: pd.DataFrame, month: str) -> dict:
     cur = cur.merge(prv[["carrier", "per_100k"]].rename(columns={"per_100k": "prev_per_100k"}), on="carrier", how="left")
     cur["change_pct"] = ((cur["per_100k"] - cur["prev_per_100k"]) / cur["prev_per_100k"] * 100).round(1)
     cur["carrier_ar"] = cur["carrier"].map(lambda c: carrier_by_id(c)["name_ar"])
+    cur["carrier_en"] = cur["carrier"].map(lambda c: carrier_by_id(c)["name_en"])
     cur = cur.sort_values("per_100k")
     dm = df[df["month"] == month]
-    cats = dm.groupby("category_ar").size().sort_values(ascending=False).reset_index(name="count")
+    cats = dm.groupby(["category", "category_ar", "category_en"]).size().sort_values(ascending=False).reset_index(name="count")
     return {
         "month": month, "prev": prev, "total": int(len(dm)),
         "prev_total": int((df["month"] == prev).sum()) if prev else None,
@@ -81,6 +84,7 @@ def alerts(df: pd.DataFrame) -> list[dict]:
         if pct >= a["min_increase_pct"]:
             weekly = d.set_index("received_at").resample("W-MON")["id"].count().reset_index()
             out.append({"carrier": carrier, "carrier_ar": carrier_by_id(carrier)["name_ar"], "category": cat,
+                        "carrier_en": carrier_by_id(carrier)["name_en"], "category_en": taxonomy()[cat]["label_en"],
                         "category_ar": taxonomy()[cat]["label_ar"], "current": cur_n, "previous": prev_n,
                         "pct": round(pct), "weekly": weekly, "window_days": 2 * a["window_days"]})
     return sorted(out, key=lambda x: -x["pct"])

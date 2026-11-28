@@ -14,6 +14,8 @@ html, body, .stApp, .stMarkdown, .stTextArea textarea, .stButton button, .stTabs
   font-family: "IBM Plex Sans Arabic","Segoe UI","Tahoma",sans-serif !important; }
 .stApp { background: var(--color-bg); color: var(--color-text); }
 header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stDecoration"] { background-image: linear-gradient(90deg, #06203A 0%, #1565A8 55%, #00A090 100%) !important; height: 3px; }
+.stTextArea textarea { unicode-bidi: plaintext; }
 [data-testid="stMainBlockContainer"], .main .block-container { direction: rtl; text-align: right; max-width: 1320px; padding-top: 1.2rem; }
 p, li { font-size: 16px; line-height: 1.65; }
 
@@ -114,6 +116,16 @@ button:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible { outli
 [data-testid="stExpander"] { background: var(--color-surface); border-radius: var(--radius); }
 #MainMenu, [data-testid="stToolbar"] [data-testid="stToolbarActions"], .stDeployButton { display:none !important; }
 @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+"""
+
+
+CSS_LTR = """
+<style>
+[data-testid="stMainBlockContainer"], .main .block-container, [data-testid="stSidebar"] { direction: ltr !important; text-align: left !important; }
+.stTabs [data-baseweb="tab-list"] { direction: ltr !important; }
+.hero:after { inset: auto auto -80px -60px; }
+.kv { grid-template-columns: 150px 1fr; }
 </style>
 """
 
