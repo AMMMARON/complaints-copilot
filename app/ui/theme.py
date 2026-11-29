@@ -65,7 +65,9 @@ p, li { font-size: 16px; line-height: 1.65; }
 /* ---------- buttons / inputs ---------- */
 .stButton button[kind="primary"], .stDownloadButton button { background: var(--navy-800); border-color: var(--navy-800); color:#fff; min-height:44px; border-radius: 8px; }
 .stButton button[kind="primary"]:hover { background: var(--blue-600); border-color: var(--blue-600); }
-.stButton button { min-height: 44px; border-radius: 8px; }
+.stButton button { min-height: 44px; border-radius: 8px; white-space: nowrap; }
+.stButton button p { white-space: nowrap; }
+.st-key-lang_btn button { min-width: 120px; }
 .stTextArea textarea { direction: rtl; text-align: right; font-size: 16px; line-height: 1.65; background: #fff; border-radius: 8px; }
 button:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible { outline: 2px solid var(--teal-600) !important; outline-offset: 2px; }
 
