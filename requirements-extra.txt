@@ -1,0 +1,7 @@
+# Optional: PDF ingestion and the hybrid embedding index (CPU-only torch).
+# Install with:  uv pip install -r requirements-extra.txt --index-strategy unsafe-best-match
+--extra-index-url https://download.pytorch.org/whl/cpu
+pymupdf==1.24.14
+torch==2.5.1+cpu
+sentence-transformers==3.3.1
+transformers==4.46.3

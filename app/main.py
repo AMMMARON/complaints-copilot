@@ -41,6 +41,16 @@ COLORS = ["#0A2C4E", "#00857A", "#1565A8", "#15803D", "#4A7FB0", "#7FB8AE"]
 st.set_page_config(page_title=S["app"]["title_ar"], layout="wide", initial_sidebar_state="auto")
 st.markdown(CSS, unsafe_allow_html=True)
 
+
+@st.cache_resource(show_spinner="جاري تجهيز البيانات لأول مرة… / Preparing data on first start…")
+def _bootstrap() -> int:
+    from app.bootstrap import ensure_data
+
+    return ensure_data()
+
+
+_bootstrap()
+
 if "lang" not in st.session_state:
     st.session_state["lang"] = "ar"
 AR = st.session_state["lang"] == "ar"
